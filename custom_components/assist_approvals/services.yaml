@@ -1,0 +1,12 @@
+approve:
+  fields:
+    id:
+      required: true
+      selector:
+        text:
+reject:
+  fields:
+    id:
+      required: true
+      selector:
+        text:

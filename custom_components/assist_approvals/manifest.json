@@ -1,0 +1,23 @@
+{
+  "domain": "assist_approvals",
+  "name": "Assist Approvals",
+  "after_dependencies": [
+    "mobile_app",
+    "logbook",
+    "homeassistant"
+  ],
+  "codeowners": [
+    "@tobiasz"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "llm"
+  ],
+  "documentation": "https://github.com/tobiasz/ha-assist-approvals",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/tobiasz/ha-assist-approvals/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

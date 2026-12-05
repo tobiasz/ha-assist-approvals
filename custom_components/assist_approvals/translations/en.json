@@ -1,0 +1,93 @@
+{
+  "title": "Assist Approvals",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Assist Approvals",
+        "description": "Actions on these devices need a person's approval. The assistant can only propose them; Home Assistant asks an approver on the phone and performs the action after approval.",
+        "data": {
+          "entities": "Devices that need approval",
+          "labels": "Also devices with these labels",
+          "approvers": "Who can approve",
+          "self_approve": "An approver who asks approves their own request on their phone",
+          "timeout": "Time to approve",
+          "devices": "Phones that get requests",
+          "require_unlock": "Approving needs an unlocked phone"
+        },
+        "data_description": {
+          "entities": "Locks, gates, doors, alarm panels, scripts and other devices the assistant may only propose.",
+          "labels": "For example a label \"needs approval\" on scripts.",
+          "approvers": "Requests go to these people's phones (Home Assistant app).",
+          "self_approve": "Off: every request goes to all approvers.",
+          "timeout": "After this time the request expires and nothing happens.",
+          "devices": "Empty: all phones of the approvers. Choose them when a child's tablet is signed in with an approver's account.",
+          "require_unlock": "On: Approve asks for Face ID or the passcode. On iOS the Home Assistant app then hides the button in its in-app alert and on a watch, and after Face ID it may open the app without approving, so it is off by default."
+        }
+      }
+    },
+    "error": {
+      "no_approvers": "Choose at least one person."
+    },
+    "abort": {
+      "single_instance_allowed": "Already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assist Approvals",
+        "data": {
+          "entities": "Devices that need approval",
+          "labels": "Also devices with these labels",
+          "approvers": "Who can approve",
+          "self_approve": "An approver who asks approves their own request on their phone",
+          "timeout": "Time to approve",
+          "devices": "Phones that get requests",
+          "require_unlock": "Approving needs an unlocked phone"
+        },
+        "data_description": {
+          "devices": "Empty: all phones of the approvers. Choose them when a child's tablet is signed in with an approver's account.",
+          "require_unlock": "On: Approve asks for Face ID or the passcode. On iOS the Home Assistant app then hides the button in its in-app alert and on a watch, and after Face ID it may open the app without approving, so it is off by default."
+        }
+      }
+    },
+    "error": {
+      "no_approvers": "Choose at least one person."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Pending approvals"
+      }
+    }
+  },
+  "issues": {
+    "sensitive_exposed": {
+      "title": "{name} bypasses approval",
+      "description": "{name} ({entity_id}) needs approval, but it is also exposed to voice assistants. Local commands and the Device control tools can then operate it without approval. Stop exposing it: Settings > Voice assistants > Expose."
+    }
+  },
+  "services": {
+    "approve": {
+      "name": "Approve",
+      "description": "Approve a pending request and perform the action. Only an approver can do it.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Request ID."
+        }
+      }
+    },
+    "reject": {
+      "name": "Reject",
+      "description": "Reject a pending request.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Request ID."
+        }
+      }
+    }
+  }
+}

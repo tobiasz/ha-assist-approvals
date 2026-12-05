@@ -1,0 +1,93 @@
+{
+  "title": "Zgody dla asystenta",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zgody dla asystenta",
+        "description": "Akcje na tych urządzeniach wymagają zgody człowieka. Asystent może je tylko zaproponować; HA pyta zatwierdzającego na telefonie i wykonuje akcję dopiero po zatwierdzeniu.",
+        "data": {
+          "entities": "Urządzenia wymagające zgody",
+          "labels": "Także urządzenia z tymi etykietami",
+          "approvers": "Kto zatwierdza",
+          "self_approve": "Zatwierdzający, który prosi, zatwierdza swoją prośbę na swoim telefonie",
+          "timeout": "Czas na zgodę",
+          "devices": "Telefony, na które idą prośby",
+          "require_unlock": "Zatwierdzenie wymaga odblokowania telefonu"
+        },
+        "data_description": {
+          "entities": "Zamki, bramy, drzwi, alarm, skrypty i inne urządzenia, które asystent może tylko zaproponować.",
+          "labels": "Na przykład etykieta „wymaga zgody” na skryptach.",
+          "approvers": "Prośby idą na telefony tych osób (aplikacja Home Assistant).",
+          "self_approve": "Wyłączone: każda prośba idzie do wszystkich zatwierdzających.",
+          "timeout": "Po tym czasie prośba wygasa i nic się nie dzieje.",
+          "devices": "Puste: wszystkie telefony zatwierdzających. Wybierz, gdy na konto zatwierdzającego zalogowany jest np. tablet dziecka.",
+          "require_unlock": "Włączone: Zatwierdź prosi o Face ID albo kod. Na iOS aplikacja Home Assistant chowa wtedy przycisk w swoim okienku i na zegarku, a po Face ID może otworzyć aplikację bez zatwierdzenia, dlatego domyślnie wyłączone."
+        }
+      }
+    },
+    "error": {
+      "no_approvers": "Wybierz co najmniej jedną osobę."
+    },
+    "abort": {
+      "single_instance_allowed": "Już ustawione."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zgody dla asystenta",
+        "data": {
+          "entities": "Urządzenia wymagające zgody",
+          "labels": "Także urządzenia z tymi etykietami",
+          "approvers": "Kto zatwierdza",
+          "self_approve": "Zatwierdzający, który prosi, zatwierdza swoją prośbę na swoim telefonie",
+          "timeout": "Czas na zgodę",
+          "devices": "Telefony, na które idą prośby",
+          "require_unlock": "Zatwierdzenie wymaga odblokowania telefonu"
+        },
+        "data_description": {
+          "devices": "Puste: wszystkie telefony zatwierdzających. Wybierz, gdy na konto zatwierdzającego zalogowany jest np. tablet dziecka.",
+          "require_unlock": "Włączone: Zatwierdź prosi o Face ID albo kod. Na iOS aplikacja Home Assistant chowa wtedy przycisk w swoim okienku i na zegarku, a po Face ID może otworzyć aplikację bez zatwierdzenia, dlatego domyślnie wyłączone."
+        }
+      }
+    },
+    "error": {
+      "no_approvers": "Wybierz co najmniej jedną osobę."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Oczekujące zgody"
+      }
+    }
+  },
+  "issues": {
+    "sensitive_exposed": {
+      "title": "{name} omija zgodę",
+      "description": "{name} ({entity_id}) wymaga zgody, ale jest też udostępnione asystentom głosowym. Lokalne komendy i narzędzia „Device control” mogą wtedy sterować nim bez zgody. Wyłącz udostępnianie: Ustawienia > Asystenci głosowi > Udostępnij."
+    }
+  },
+  "services": {
+    "approve": {
+      "name": "Zatwierdź",
+      "description": "Zatwierdza oczekującą prośbę i wykonuje akcję. Może to zrobić tylko zatwierdzający.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Identyfikator prośby."
+        }
+      }
+    },
+    "reject": {
+      "name": "Odrzuć",
+      "description": "Odrzuca oczekującą prośbę.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "Identyfikator prośby."
+        }
+      }
+    }
+  }
+}
