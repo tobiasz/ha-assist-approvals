@@ -11,8 +11,9 @@ expires and nothing happens.
 It works with any conversation agent that supports Home Assistant's AI tools (OpenAI, Anthropic, Google, Ollama
 and others), in the Assist dialog, from voice satellites and over the MCP server.
 
-> **Status: beta (0.1).** Tested on Home Assistant 2026.12 with the Anthropic agent and the Home Assistant app
-> on iOS. Android is not tested yet; reports are welcome.
+> **Status: beta (0.1).** Used daily on Home Assistant 2026.12 with the Anthropic agent and the Home Assistant
+> app on iOS; the automated tests run on Home Assistant 2026.10 (the minimum version). Android is not tested yet;
+> reports are welcome.
 
 ## How it works
 
@@ -92,7 +93,15 @@ What it does **not** protect against:
 
 - Android testing.
 - A chat card for dashboards: streaming answers, tool trace, approve/reject buttons in the conversation.
-- Tests and an optional persistent audit log of requests and decisions.
+- An optional persistent audit log of requests and decisions.
+
+## Development
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/pip install -r requirements_test.txt
+.venv/bin/python -m pytest
+```
 
 ## License
 

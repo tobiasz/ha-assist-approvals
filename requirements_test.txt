@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component==0.13.375
+# The conversation integration (tool call tracing) needs these in tests.
+hassil==3.12.1
+home-assistant-intents==2026.10.6
+gazetteer-matcher==1.1.0
