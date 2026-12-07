@@ -6,6 +6,9 @@
     "logbook",
     "homeassistant"
   ],
+  "categories": [
+    "ai_voice.voice_assistants"
+  ],
   "codeowners": [
     "@tobiasz"
   ],
