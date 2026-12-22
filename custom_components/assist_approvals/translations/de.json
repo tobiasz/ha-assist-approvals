@@ -1,0 +1,93 @@
+{
+  "title": "Assist Approvals",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Assist Approvals",
+        "description": "Aktionen auf diesen Geräten müssen von einer Person genehmigt werden. Der Assistent kann sie nur vorschlagen. Home Assistant bittet eine berechtigte Person am Smartphone um Freigabe und führt die Aktion erst danach aus.",
+        "data": {
+          "entities": "Geräte mit Freigabepflicht",
+          "labels": "Auch Geräte mit diesen Labels",
+          "approvers": "Wer darf Anfragen genehmigen?",
+          "self_approve": "Berechtigte Personen genehmigen eigene Anfragen auf ihrem Smartphone selbst",
+          "timeout": "Zeit für die Freigabe",
+          "devices": "Smartphones, die Anfragen erhalten",
+          "require_unlock": "Für die Freigabe muss das Smartphone entsperrt sein"
+        },
+        "data_description": {
+          "entities": "Schlösser, Tore, Türen, Alarmzentralen, Skripte und andere Geräte, für die der Assistent Aktionen nur vorschlagen darf.",
+          "labels": "Zum Beispiel das Label „Freigabe erforderlich“ für Skripte.",
+          "approvers": "Anfragen werden an die Smartphones dieser Personen gesendet (Home-Assistant-App).",
+          "self_approve": "Aus: Jede Anfrage geht an alle freigabeberechtigten Personen.",
+          "timeout": "Nach Ablauf dieser Zeit verfällt die Anfrage und die Aktion wird nicht ausgeführt.",
+          "devices": "Leer: Alle Smartphones der freigabeberechtigten Personen. Wähle die Geräte gezielt aus, wenn beispielsweise ein Kind auf seinem Tablet mit einem freigabeberechtigten Konto angemeldet ist.",
+          "require_unlock": "Ein: Zur Freigabe ist Face ID oder der Gerätecode erforderlich. Unter iOS blendet die Home-Assistant-App dann die Schaltfläche in der App-Mitteilung und auf der Uhr aus. Nach Face ID öffnet sich die App unter Umständen ohne Freigabe. Daher ist die Option standardmäßig deaktiviert."
+        }
+      }
+    },
+    "error": {
+      "no_approvers": "Wähle mindestens eine Person aus."
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assist Approvals",
+        "data": {
+          "entities": "Geräte mit Freigabepflicht",
+          "labels": "Auch Geräte mit diesen Labels",
+          "approvers": "Wer darf Anfragen genehmigen?",
+          "self_approve": "Berechtigte Personen genehmigen eigene Anfragen auf ihrem Smartphone selbst",
+          "timeout": "Zeit für die Freigabe",
+          "devices": "Smartphones, die Anfragen erhalten",
+          "require_unlock": "Für die Freigabe muss das Smartphone entsperrt sein"
+        },
+        "data_description": {
+          "devices": "Leer: Alle Smartphones der freigabeberechtigten Personen. Wähle die Geräte gezielt aus, wenn beispielsweise ein Kind auf seinem Tablet mit einem freigabeberechtigten Konto angemeldet ist.",
+          "require_unlock": "Ein: Zur Freigabe ist Face ID oder der Gerätecode erforderlich. Unter iOS blendet die Home-Assistant-App dann die Schaltfläche in der App-Mitteilung und auf der Uhr aus. Nach Face ID öffnet sich die App unter Umständen ohne Freigabe. Daher ist die Option standardmäßig deaktiviert."
+        }
+      }
+    },
+    "error": {
+      "no_approvers": "Wähle mindestens eine Person aus."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pending": {
+        "name": "Ausstehende Freigaben"
+      }
+    }
+  },
+  "issues": {
+    "sensitive_exposed": {
+      "title": "{name} umgeht die Freigabe",
+      "description": "Für {name} ({entity_id}) ist eine Freigabe erforderlich. Die Entität ist aber auch für Sprachassistenten verfügbar. Lokale Befehle und die Werkzeuge zur Gerätesteuerung können sie daher ohne Genehmigung bedienen. Entferne die Entität unter Einstellungen > Sprachassistenten > Verfügbar machen."
+    }
+  },
+  "services": {
+    "approve": {
+      "name": "Genehmigen",
+      "description": "Genehmigt eine offene Anfrage und führt die Aktion aus. Nur freigabeberechtigte Personen können das tun.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID der Anfrage."
+        }
+      }
+    },
+    "reject": {
+      "name": "Ablehnen",
+      "description": "Lehnt eine offene Anfrage ab.",
+      "fields": {
+        "id": {
+          "name": "ID",
+          "description": "ID der Anfrage."
+        }
+      }
+    }
+  }
+}
